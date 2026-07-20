@@ -22,8 +22,9 @@
         </a>
         <button class="header__menu-button" type="button" aria-label="メニューを開く" aria-controls="global-navigation"
             aria-expanded="false">
-            <span class="header__menu-icon header__menu-icon--open" aria-hidden="true">☰</span>
-            <span class="header__menu-icon header__menu-icon--close" aria-hidden="true">×</span>
+            <span class="header__menu-bar" aria-hidden="true"></span>
+            <span class="header__menu-bar" aria-hidden="true"></span>
+            <span class="header__menu-bar" aria-hidden="true"></span>
         </button>
         <nav class="header__nav" id="global-navigation" aria-label="メインナビゲーション">
             <a class="header__link" href="#about">なぜaioonなのか</a>
@@ -168,11 +169,13 @@
                     <span class="hero__download-mark hero__download-mark--left">＼</span> aioonを無料で始めるには、こちらから！
                     <span class="hero__download-mark hero__download-mark--right">／</span>
                 </p>
-                <div class="store-badges store-badges--hero">
-                    <a class="store-badges__link" href="#"><img class="store-badges__image"
-                            src="./img/app -store-logo.svg" alt="App Storeからダウンロード" /></a>
-                    <a class="store-badges__link" href="#"><img class="store-badges__image"
-                            src="./img/google-play-logo.svg" alt="Google Playで手に入れよう" /></a>
+                <div class="store-badges-sticky">
+                    <div class="store-badges store-badges--hero">
+                        <a class="store-badges__link" href="#"><img class="store-badges__image"
+                                src="./img/app -store-logo.svg" alt="App Storeからダウンロード" /></a>
+                        <a class="store-badges__link" href="#"><img class="store-badges__image"
+                                src="./img/google-play-logo.svg" alt="Google Playで手に入れよう" /></a>
+                    </div>
                 </div>
             </div>
         </section>
