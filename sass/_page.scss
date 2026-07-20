@@ -277,6 +277,9 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
     text-align: center;
     margin-top: rem(8);
     @include font(11, 150, 7, $regular);
+    @include mq('md'){
+        @include font(13);
+    }
 }
 
 .section-heading__strong {
@@ -1412,10 +1415,10 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
     width: rem(58);
     height: rem(58);
     place-items: center;
-    background: linear-gradient(135deg, $color-red 0%, darken($color-red, 12%) 100%);
+    background: linear-gradient(135deg, #FF8056 0%, #E16238 100%);
+    border: 1px solid rgba($color: #EA4335, $alpha: 0.5);
     border-radius: 50%;
     transform: translateX(-50%);
-
     @media (max-width: 767px) {
         top: rem(-28);
         width: rem(56);
@@ -1430,12 +1433,13 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
 }
 
 .worry-card--blue .worry-card__icon {
-    background: linear-gradient(135deg, $color-blue 0%, darken($color-blue, 12%) 100%);
+    background: linear-gradient(135deg, #86BDFF 0%, #5285C2 100%);
+    border: 1px solid rgba($color: #006DFF, $alpha: 0.5);
 }
 
 .worry-card--yellow .worry-card__icon {
-    background: linear-gradient(135deg, $color-yellow 0%, darken($color-yellow, 12%) 100%);
-}
+    background: linear-gradient(135deg, #EBD755 0%, #BEAE48 100%);
+    border: 1px solid rgba($color: #FBBC04, $alpha: 0.5);}
 
 .worry-card__icon img {
     width: rem(29);
@@ -1522,6 +1526,7 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
 
     @include mq('md') {
         margin-top: rem(77);
+        padding: rem(30) rem(24);
     }
 }
 
@@ -1546,23 +1551,27 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
 
 .worry-card__block--after span {
     color: $color-white;
-    background: linear-gradient(135deg, $color-red 0%, darken($color-red, 12%) 100%);
-    border-color: $color-red;
+    background: linear-gradient(135deg, #FF8056 0%, #E16238 100%);
+    border: 1px solid rgba($color: #EA4335, $alpha: 0.5);
     font-family: $en;
 
     @include mq('md') {
         @include font(18, 100, 0, $bold);
+        padding-top: rem(6);
+        padding-bottom: rem(5);
+        top: rem(-15);
     }
 }
 
 .worry-card--blue .worry-card__block--after span {
-    background: linear-gradient(135deg, $color-blue 0%, darken($color-blue, 12%) 100%);
-    border-color: $color-blue;
+    background: linear-gradient(135deg, #86BDFF 0%, #5285C2 100%);
+    border: 1px solid rgba($color: #006DFF, $alpha: 0.5);
+
 }
 
 .worry-card--yellow .worry-card__block--after span {
-    background: linear-gradient(135deg, $color-yellow 0%, darken($color-yellow, 12%) 100%);
-    border-color: $color-yellow;
+    background: linear-gradient(135deg, #EBD755 0%, #BEAE48 100%);
+    border: 1px solid rgba($color: #FBBC04, $alpha: 0.5);
 }
 
 .worry-card__line {
