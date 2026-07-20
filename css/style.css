@@ -781,7 +781,7 @@ select::-ms-expand {
 @media screen and (min-width: 768px) {
   .hero__download {
     margin-top: 2.0625rem;
-    font-size: 1rem;
+    font-size: 1.1875rem;
   }
 }
 
