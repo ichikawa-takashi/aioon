@@ -1596,6 +1596,7 @@ select::-ms-expand {
   font-size: 0.75rem;
   line-height: 1;
   letter-spacing: 0.07em;
+  font-weight: 500;
 }
 @media screen and (min-width: 768px) {
   .download-box__action > p {
@@ -2218,7 +2219,7 @@ select::-ms-expand {
 .company__table dd {
   min-height: 3rem;
   padding: 0.8125rem 0rem;
-  border-top: 1px solid #ccc;
+  border-top: 2px solid #ccc;
   font-size: 0.8125rem;
   line-height: 1.7;
   letter-spacing: 0.07em;
@@ -2227,7 +2228,7 @@ select::-ms-expand {
   .company__table dt,
   .company__table dd {
     min-height: 4.125rem;
-    padding: 1.1875rem 0rem;
+    padding: 0.625rem 0rem 1.1875rem;
     font-size: 1rem;
   }
 }

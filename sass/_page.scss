@@ -1312,6 +1312,7 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
     font-size: rem(12);
     line-height: 1;
     letter-spacing: 0.07em;
+    font-weight: $medium;
 
     @include mq("md") {
         margin-bottom: rem(24);
@@ -1882,14 +1883,14 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
 .company__table dd {
     min-height: rem(48);
     padding: rem(13) rem(0);
-    border-top: 1px solid #ccc;
+    border-top: 2px solid #ccc;
     font-size: rem(13);
     line-height: 1.7;
     letter-spacing: 0.07em;
 
     @include mq("md") {
         min-height: rem(66);
-        padding: rem(19) rem(0);
+        padding: rem(10) rem(0) rem(19);
         font-size: rem(16);
     }
 }
