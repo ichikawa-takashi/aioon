@@ -571,15 +571,9 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
     }
 }
 
-.store-badges-sticky {
-    position: relative;
-    display: flow-root;
-}
-
 .store-badges--hero {
     width: rem(330);
     margin: rem(13) auto 0;
-    transition: opacity 0.25s ease;
 
     @include mq("md") {
         width: rem(830);
@@ -587,22 +581,26 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
     }
 }
 
-.store-badges--hero.is-pinned {
+.store-badges--floating {
     position: fixed;
     left: 50%;
     bottom: rem(16);
-    margin-top: 0;
-    transform: translateX(-50%);
     z-index: 20;
+    width: rem(330);
+    transform: translateX(-50%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
 
     @include mq("md") {
         bottom: rem(24);
+        width: rem(830);
     }
 }
 
-.store-badges--hero.is-out {
-    opacity: 0;
-    pointer-events: none;
+.store-badges--floating.is-visible {
+    opacity: 1;
+    pointer-events: auto;
 }
 
 .store-badges__link {
@@ -1202,6 +1200,7 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
 }
 
 .feature-card__icon {
+    display: block;
     width: rem(60);
     padding: rem(15);
     border: 1px solid var(--borderColor);
@@ -1212,6 +1211,12 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
         width: rem(120);
         padding: rem(29);
     }
+}
+
+.feature-card__icon-image {
+    display: block;
+    width: 100%;
+    height: auto;
 }
 
 .feature-card__title {
@@ -1264,6 +1269,7 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
         width: rem(120);
         height: 1px;
         margin-inline: auto;
+        border: none;
         background-color: #CECECE;
 
         @include mq('md') {
@@ -1346,7 +1352,7 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
         margin-top: rem(40);
         padding-top: rem(32);
         padding-bottom: rem(40);
-        margin-right: calc(50% - 50vw);
+        margin-inline: calc(50% - 50vw);
     }
 
     @include mq("md") {
@@ -1676,7 +1682,7 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
 .step-card {
     position: relative;
     z-index: 1;
-    width: rem(200);
+    width: rem(230);
     flex: none;
     text-align: center;
 
@@ -1705,6 +1711,10 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
 .step-card__title {
     margin-top: rem(8);
     @include font(16, 150, 7, $bold);
+
+    @media (max-width: 767px) {
+        white-space: nowrap;
+    }
 
     @include mq("md") {
         font-size: rem(17);

@@ -51,6 +51,12 @@ if (worrySwiperEl && window.Swiper) {
       worrySwiper = new Swiper(worrySwiperEl, {
         slidesPerView: 1.1,
         spaceBetween: 16,
+        centeredSlides: true,
+        rewind: true,
+        autoplay: {
+          delay: 3000,
+          disableOnInteraction: false,
+        },
         pagination: {
           el: ".worry__pagination",
           clickable: true,
@@ -95,69 +101,36 @@ if (window.ScrollHint) {
   });
 }
 
-const heroBadges = document.querySelector(".store-badges--hero");
-const heroBadgesWrapper = document.querySelector(".store-badges-sticky");
+const heroEl = document.querySelector(".hero");
+const floatingBadges = document.querySelector(".store-badges--floating");
 const footerEl = document.querySelector(".footer");
 
-if (heroBadges && heroBadgesWrapper && footerEl) {
+if (heroEl && floatingBadges && footerEl) {
   const HIDE_BUFFER = 24;
-  let originalTop = 0;
-  let badgesHeight = 0;
-  let bottomGap = 16;
-  let isPinned = false;
-  let isOut = false;
+  let showAfterY = 0;
+  let isVisible = false;
 
   const measure = () => {
-    heroBadges.classList.remove("is-pinned", "is-out");
-    isPinned = false;
-    isOut = false;
-
-    heroBadgesWrapper.style.height = "";
-    heroBadgesWrapper.style.height = `${heroBadgesWrapper.getBoundingClientRect().height}px`;
-
-    const rect = heroBadges.getBoundingClientRect();
-    originalTop = rect.top + window.scrollY;
-    badgesHeight = rect.height;
-
-    heroBadges.classList.add("is-pinned");
-    bottomGap = parseFloat(getComputedStyle(heroBadges).bottom) || 16;
-    heroBadges.classList.remove("is-pinned");
-
+    const heroRect = heroEl.getBoundingClientRect();
+    showAfterY = heroRect.bottom + window.scrollY - window.innerHeight;
     applyState();
   };
 
   const applyState = () => {
     const scrollY = window.scrollY;
     const viewportHeight = window.innerHeight;
-
-    const pinScrollY = originalTop + badgesHeight - viewportHeight + bottomGap;
+    const badgesHeight = floatingBadges.getBoundingClientRect().height;
+    const bottomGap = parseFloat(getComputedStyle(floatingBadges).bottom) || 16;
     const badgesFloatTop = viewportHeight - bottomGap - badgesHeight;
     const footerTop = footerEl.getBoundingClientRect().top;
 
-    const shouldHide = footerTop <= badgesFloatTop + HIDE_BUFFER;
-    const shouldPin = !shouldHide && scrollY >= pinScrollY;
+    const pastHero = scrollY >= showAfterY;
+    const nearFooter = footerTop <= badgesFloatTop + HIDE_BUFFER;
+    const shouldShow = pastHero && !nearFooter;
 
-    if (shouldHide) {
-      if (!isOut) {
-        heroBadges.classList.remove("is-pinned");
-        heroBadges.classList.add("is-out");
-        isOut = true;
-        isPinned = false;
-      }
-      return;
-    }
-
-    if (isOut) {
-      heroBadges.classList.remove("is-out");
-      isOut = false;
-    }
-
-    if (shouldPin && !isPinned) {
-      heroBadges.classList.add("is-pinned");
-      isPinned = true;
-    } else if (!shouldPin && isPinned) {
-      heroBadges.classList.remove("is-pinned");
-      isPinned = false;
+    if (shouldShow !== isVisible) {
+      floatingBadges.classList.toggle("is-visible", shouldShow);
+      isVisible = shouldShow;
     }
   };
 

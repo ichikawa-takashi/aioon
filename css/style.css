@@ -814,15 +814,9 @@ select::-ms-expand {
   }
 }
 
-.store-badges-sticky {
-  position: relative;
-  display: flow-root;
-}
-
 .store-badges--hero {
   width: 20.625rem;
   margin: 0.8125rem auto 0;
-  transition: opacity 0.25s ease;
 }
 @media screen and (min-width: 768px) {
   .store-badges--hero {
@@ -831,23 +825,27 @@ select::-ms-expand {
   }
 }
 
-.store-badges--hero.is-pinned {
+.store-badges--floating {
   position: fixed;
   left: 50%;
   bottom: 1rem;
-  margin-top: 0;
-  transform: translateX(-50%);
   z-index: 20;
+  width: 20.625rem;
+  transform: translateX(-50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
 }
 @media screen and (min-width: 768px) {
-  .store-badges--hero.is-pinned {
+  .store-badges--floating {
     bottom: 1.5rem;
+    width: 51.875rem;
   }
 }
 
-.store-badges--hero.is-out {
-  opacity: 0;
-  pointer-events: none;
+.store-badges--floating.is-visible {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .store-badges__link {
@@ -1482,6 +1480,7 @@ select::-ms-expand {
 }
 
 .feature-card__icon {
+  display: block;
   width: 3.75rem;
   padding: 0.9375rem;
   border: 1px solid var(--borderColor);
@@ -1493,6 +1492,12 @@ select::-ms-expand {
     width: 7.5rem;
     padding: 1.8125rem;
   }
+}
+
+.feature-card__icon-image {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .feature-card__title {
@@ -1548,6 +1553,7 @@ select::-ms-expand {
   width: 7.5rem;
   height: 1px;
   margin-inline: auto;
+  border: none;
   background-color: #CECECE;
 }
 @media screen and (min-width: 768px) {
@@ -1635,7 +1641,7 @@ select::-ms-expand {
     margin-top: 2.5rem;
     padding-top: 2rem;
     padding-bottom: 2.5rem;
-    margin-right: calc(50% - 50vw);
+    margin-inline: calc(50% - 50vw);
   }
 }
 @media screen and (min-width: 768px) {
@@ -1987,7 +1993,7 @@ select::-ms-expand {
 .step-card {
   position: relative;
   z-index: 1;
-  width: 12.5rem;
+  width: 14.375rem;
   flex: none;
   text-align: center;
 }
@@ -2022,6 +2028,11 @@ select::-ms-expand {
   line-height: 1.5;
   letter-spacing: 0.07em;
   font-weight: 700;
+}
+@media (max-width: 767px) {
+  .step-card__title {
+    white-space: nowrap;
+  }
 }
 @media screen and (min-width: 768px) {
   .step-card__title {

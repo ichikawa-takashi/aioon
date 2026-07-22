@@ -99,7 +99,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const arrowSelector = ".hero__arrow01, .hero__arrow02";
     const items = Array.from(container.children);
 
-    gsap.set(container.querySelectorAll(itemSelector), { opacity: 0, scale: 0.4 });
+    gsap.set(container.querySelectorAll(itemSelector), { opacity: 0, y: 32 });
     const arrowClips = prepareArrowClips(container, arrowSelector);
 
     const tl = gsap.timeline({
@@ -112,7 +112,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     items.forEach((el) => {
       if (el.matches(itemSelector)) {
-        tl.to(el, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2.2)" }, "+=0.05");
+        tl.to(el, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, "+=0.02");
         return;
       }
 
@@ -122,7 +122,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const clip = svgEl ? arrowClips.get(svgEl) : null;
       if (!clip) return;
 
-      tl.to(clip.rect, { ...clip.revealVars, duration: 0.6, ease: "power1.inOut" }, "+=0.05");
+      tl.to(clip.rect, { ...clip.revealVars, duration: 0.45, ease: "power1.inOut" }, "+=0.02");
     });
   }
 
@@ -139,7 +139,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const arrowSelector = ".hero-flow-sp__arrow";
     const items = Array.from(container.children);
 
-    gsap.set(container.querySelectorAll(itemSelector), { opacity: 0, scale: 0.4 });
+    gsap.set(container.querySelectorAll(itemSelector), { opacity: 0, y: 32 });
     const arrowClips = prepareArrowClips(container, arrowSelector);
 
     let chain = Promise.resolve();
@@ -156,9 +156,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (el.matches(itemSelector)) {
                   gsap.to(el, {
                     opacity: 1,
-                    scale: 1,
-                    duration: 0.5,
-                    ease: "back.out(2.2)",
+                    y: 0,
+                    duration: 0.4,
+                    ease: "power2.out",
                     onComplete: resolve,
                   });
                   return;
@@ -173,7 +173,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 gsap.to(clip.rect, {
                   ...clip.revealVars,
-                  duration: 0.6,
+                  duration: 0.45,
                   ease: "power1.inOut",
                   onComplete: resolve,
                 });
