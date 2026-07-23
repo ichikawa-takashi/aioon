@@ -112,7 +112,7 @@ if (heroEl && floatingBadges && footerEl) {
 
   const measure = () => {
     const heroRect = heroEl.getBoundingClientRect();
-    showAfterY = heroRect.bottom + window.scrollY - window.innerHeight;
+    showAfterY = heroRect.bottom + window.scrollY;
     applyState();
   };
 
