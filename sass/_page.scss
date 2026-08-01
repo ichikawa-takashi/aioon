@@ -39,6 +39,7 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
     background: $color-white;
     border-radius: rem(4);
     overflow: visible;
+    border: 1px solid #CFCFCF;
 
     @include mq("md") {
         top: rem(22);
@@ -119,7 +120,7 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
 .header__nav {
     position: absolute;
     top: rem(32);
-    left: 0;
+    left: rem(-1);
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     width: 100%;
@@ -134,7 +135,9 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
     column-gap: 0;
     row-gap: rem(24);
     transition: height 0.3s ease, padding 0.3s ease, opacity 0.2s ease, visibility 0.3s ease;
-
+    border: 1px solid #cfcfcf;
+    border-top: none;
+    width: rem(355);
     @include mq("md") {
         position: static;
         display: flex;
@@ -149,6 +152,7 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
         background: transparent;
         border-radius: 0;
         pointer-events: auto;
+        border: none;
     }
 }
 
@@ -239,6 +243,7 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
 
 .section-heading__label--en {
     @include font(20, 100, 7, $bold);
+    font-family: $en;
 
     @include mq('md') {
         font-size: rem(21);
@@ -277,7 +282,8 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
     text-align: center;
     margin-top: rem(8);
     @include font(11, 150, 7, $regular);
-    @include mq('md'){
+
+    @include mq('md') {
         @include font(13);
     }
 }
@@ -312,8 +318,25 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
 
 .hero__inner {
     position: relative;
-    @include mq('md'){
+
+    @include mq('md') {
         max-width: rem(1320);
+    }
+}
+
+.hero__head {
+    text-align: center;
+    margin-bottom: rem(10);
+}
+
+.hero__head span {
+    display: inline-block;
+    @include font(16, 150, 7, $bold);
+    padding-bottom: rem(6);
+    border-bottom: 1.5px solid #fff;
+
+    @include mq('md') {
+        @include font(18);
     }
 }
 
@@ -330,9 +353,9 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
 }
 
 .hero__lead {
-    width: per(345, 280);
+    width: per(345, 318);
     margin: rem(16) auto 0;
-    text-align: center;
+    text-align: left;
     font-size: rem(15);
     line-height: 1.5;
     letter-spacing: 0.07em;
@@ -340,6 +363,7 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
 
     @include mq("md") {
         width: auto;
+        text-align: center;
         margin-top: rem(27);
         font-size: rem(18);
         line-height: 1.8;
@@ -364,9 +388,10 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
     }
 }
 
-.hero__flow.pc{
+.hero__flow.pc {
     display: none;
-    @include mq('md'){
+
+    @include mq('md') {
         display: flex;
     }
 }
@@ -426,7 +451,8 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
     height: auto;
 }
 
-.hero__arrow01,.hero__arrow02 {
+.hero__arrow01,
+.hero__arrow02 {
     display: none;
 
     @include mq("md") {
@@ -434,13 +460,14 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
     }
 }
 
-.hero__arrow01{
-    @include mq('md'){
+.hero__arrow01 {
+    @include mq('md') {
         margin-inline: rem(-20) rem(-50);
     }
 }
-.hero__arrow02{
-    @include mq('md'){
+
+.hero__arrow02 {
+    @include mq('md') {
         margin-inline: rem(-60) rem(-30);
     }
 }
@@ -516,10 +543,11 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
 .hero__benefits span {
     position: relative;
     padding-left: rem(30);
-    @include font(16,100,7,$medium);
-    @include mq('md'){
+    @include font(16, 100, 7, $medium);
+
+    @include mq('md') {
         padding-left: rem(38);
-        @include font(20,100,7,$medium);
+        @include font(20, 100, 7, $medium);
     }
 }
 
@@ -530,7 +558,8 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
     width: rem(25);
     height: rem(25);
     transform: translateY(-50%);
-    @include mq('md'){
+
+    @include mq('md') {
         width: rem(30);
         height: rem(30);
     }
@@ -613,7 +642,8 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
     border: 1px solid $color-white;
     border-radius: rem(6);
     transition: 0.3s;
-    &:hover{
+
+    &:hover {
         transition: 0.3s;
         opacity: 0.7;
     }
@@ -654,12 +684,12 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
 }
 
 .about__image {
-    @include mq('md'){
-        padding-top: rem(73);
-    }
-    svg {
-        margin-inline: auto;
-        display: block;
+    margin-inline: auto;
+    width: 100%;
+
+    @include mq('md') {
+        padding-top: rem(40);
+        max-width: rem(896);
     }
 }
 
@@ -833,11 +863,12 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
 }
 
 .about__point-title {
-    @include font(18,150,7,$bold);
+    @include font(18, 150, 7, $bold);
     text-align: center;
     margin-top: rem(20);
-    @include mq('md'){
-        margin-top: rem(16);
+
+    @include mq('md') {
+        margin-top: rem(29);
         @include font(24);
     }
 }
@@ -859,7 +890,7 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
 
 .point-card {
     padding: rem(23) rem(24);
-    border: 1px solid $color-orange;
+    border: 1px solid #EEA83A;
     border-radius: rem(20);
 
     @include mq("md") {
@@ -873,7 +904,7 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
     display: inline-block;
     padding: rem(5) rem(20);
     color: $color-white;
-    background: $color-orange;
+    background: #EEA83A;
     border-radius: rem(20);
     font-size: rem(12);
     line-height: 1;
@@ -881,6 +912,7 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
     display: inline-flex;
     align-items: center;
     gap: rem(5);
+    font-family: $en;
 
     span {
         @include font(20, 100, 0, $bold);
@@ -903,6 +935,10 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
     }
 }
 
+.point-card__title-accent {
+    color: #EB9000;
+}
+
 .point-card__text {
     margin-top: rem(16);
     font-size: rem(14);
@@ -913,6 +949,11 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
     @include mq("md") {
         font-size: rem(16);
     }
+}
+
+.point-card__text-emphasis {
+    color: $color-black;
+    font-weight: $bold;
 }
 
 .feature {
@@ -1071,6 +1112,7 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
     font-size: rem(12);
     line-height: 1.45;
     letter-spacing: 0.07em;
+
     @include mq("md") {
         font-size: rem(18);
     }
@@ -1085,12 +1127,12 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
 
     @include mq("md") {
         margin-top: rem(13);
-        @include font(15,150,7,$regular);
+        @include font(15, 150, 7, $regular);
     }
 }
 
-.feature-note > div{
-    @include mq('md'){
+.feature-note>div {
+    @include mq('md') {
         margin-top: initial;
     }
 }
@@ -1141,11 +1183,11 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: rem(5);
-    margin-top: rem(20);
+    margin-top: rem(48);
 
     @include mq("md") {
-        grid-template-columns: repeat(4, 1fr);
-        gap: rem(14);
+        grid-template-columns: repeat(4, calc(25% - #{rem(8)}));
+        gap: rem(10.6666);
         margin-top: rem(62);
     }
 }
@@ -1160,7 +1202,7 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
 
     @include mq("md") {
         min-height: rem(335);
-        padding: rem(48) rem(32) rem(32);
+        padding: rem(48) rem(39) rem(32);
         border-radius: rem(20);
     }
 }
@@ -1225,11 +1267,16 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
     font-size: rem(14);
     line-height: 1.5;
     letter-spacing: 0.07em;
+    white-space: nowrap;
 
     @include mq("md") {
         margin-top: rem(25);
         font-size: rem(17);
     }
+}
+
+.feature-card__title-highlight {
+    color: #EB9000;
 }
 
 .feature-card__text {
@@ -1240,8 +1287,8 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
     letter-spacing: 0.07em;
 
     @include mq("md") {
-        font-size: rem(13);
-        line-height: 1.85;
+        font-size: rem(15);
+        line-height: 1.5;
     }
 }
 
@@ -1408,7 +1455,7 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
         border-radius: rem(20);
         display: grid;
         grid-template-rows: subgrid;
-        grid-row: span 3;
+        grid-row: span 4;
         gap: 0;
     }
 }
@@ -1425,6 +1472,7 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
     border: 1px solid rgba($color: #EA4335, $alpha: 0.5);
     border-radius: 50%;
     transform: translateX(-50%);
+
     @media (max-width: 767px) {
         top: rem(-28);
         width: rem(56);
@@ -1445,7 +1493,8 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
 
 .worry-card--yellow .worry-card__icon {
     background: linear-gradient(135deg, #EBD755 0%, #BEAE48 100%);
-    border: 1px solid rgba($color: #FBBC04, $alpha: 0.5);}
+    border: 1px solid rgba($color: #FBBC04, $alpha: 0.5);
+}
 
 .worry-card__icon img {
     width: rem(29);
@@ -1476,6 +1525,16 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
     }
 }
 
+.worry__photo {
+    max-width: rem(300);
+    margin-inline: auto;
+
+    img {
+        aspect-ratio: 3 / 2;
+        object-fit: cover;
+    }
+}
+
 .worry-card__block {
     position: relative;
     margin-top: rem(24);
@@ -1502,6 +1561,7 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
     border: 1px solid #ccc;
     border-radius: rem(20);
     font-size: rem(10);
+    font-family: $en;
 
     @media (max-width: 767px) {
         left: rem(16);
@@ -1631,7 +1691,7 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
         width: auto;
         margin-right: calc(50% - 50vw);
         margin-left: calc(50% - 50vw);
-        padding: rem(35) rem(15);
+        padding: rem(35) rem(60);
         border-radius: 0;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
@@ -1663,7 +1723,7 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
     position: absolute;
     z-index: 0;
     top: rem(304);
-    left: rem(55);
+    left: rem(90);
     display: block;
     width: rem(910);
     height: rem(3);
@@ -1702,6 +1762,7 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
     font-size: rem(14);
     line-height: 1;
     font-weight: $bold;
+    font-family: $en;
 
     span {
         @include font(20, 100, 0, $bold);
@@ -1745,6 +1806,11 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
         font-size: rem(15);
         margin-top: rem(32);
     }
+}
+
+.step-card__text-emphasis {
+    color: $color-black;
+    font-weight: $bold;
 }
 
 .information {
@@ -1843,8 +1909,9 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
 .faq__answer {
     display: flex;
     gap: rem(12);
-        padding: rem(0) rem(45) rem(16) rem(17);
-    @include mq('md'){
+    padding: rem(0) rem(45) rem(16) rem(17);
+
+    @include mq('md') {
         padding: 0 rem(20) rem(17) rem(31);
 
     }
