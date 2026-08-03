@@ -324,7 +324,7 @@ select::-ms-expand {
 .header__nav {
   position: absolute;
   top: 2rem;
-  left: -0.0625rem;
+  left: 0;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   width: 100%;
@@ -341,7 +341,6 @@ select::-ms-expand {
   transition: height 0.3s ease, padding 0.3s ease, opacity 0.2s ease, visibility 0.3s ease;
   border: 1px solid #cfcfcf;
   border-top: none;
-  width: 22.1875rem;
 }
 @media screen and (min-width: 768px) {
   .header__nav {

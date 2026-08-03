@@ -120,7 +120,7 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
 .header__nav {
     position: absolute;
     top: rem(32);
-    left: rem(-1);
+    left: 0;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     width: 100%;
@@ -137,7 +137,6 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
     transition: height 0.3s ease, padding 0.3s ease, opacity 0.2s ease, visibility 0.3s ease;
     border: 1px solid #cfcfcf;
     border-top: none;
-    width: rem(355);
     @include mq("md") {
         position: static;
         display: flex;
