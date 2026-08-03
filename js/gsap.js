@@ -436,9 +436,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    if (window.matchMedia("(min-width: 768px)").matches) {
-        gsap.utils.toArray(".feature-note").forEach((note) => {
-            const contents = note.querySelectorAll(":scope > img, :scope > div");
+    function setupFeatureNoteAnimation(selector) {
+        gsap.utils.toArray(selector).forEach((note) => {
+            const contents = note.querySelectorAll(":scope > *");
 
             gsap.set(note, {
                 scale: 0,
@@ -452,7 +452,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const tl = gsap.timeline({
                 scrollTrigger: {
                     trigger: note,
-                    start: "top 85%",
+                    start: "top 80%",
                     toggleActions: "play none none none",
                     once: true,
                 },
@@ -469,6 +469,12 @@ document.addEventListener("DOMContentLoaded", () => {
                     ease: "power1.out",
                 });
         });
+    }
+
+    if (window.matchMedia("(min-width: 768px)").matches) {
+        setupFeatureNoteAnimation(".feature-note");
+    } else {
+        setupFeatureNoteAnimation(".feature-sp__note");
     }
 
     // 初期状態
