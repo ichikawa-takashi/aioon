@@ -2268,6 +2268,10 @@ select::-ms-expand {
     width: 100%;
   }
 }
+.faq__answer p a {
+  color: #f7ad2f;
+  text-decoration: underline;
+}
 
 .company {
   padding-top: 5.125rem;

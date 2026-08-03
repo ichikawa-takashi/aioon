@@ -1935,6 +1935,11 @@ $shadow-card: 0 rem(8) rem(20) rgba(94, 71, 29, 0.13);
         max-width: rem(886);
         width: 100%;
     }
+
+    a {
+        color: $color-orange;
+        text-decoration: underline;
+    }
 }
 
 .company {
